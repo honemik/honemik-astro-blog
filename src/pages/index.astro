@@ -5,14 +5,14 @@ import { formatDate, getAllPosts, getExcerpt, readingMinutes } from '../utils/po
 import { readdirSync } from 'node:fs';
 
 const posts = await getAllPosts();
-const featured = posts.find((post) => post.data.title.includes('CMS')) ?? posts[0];
-const latest = posts.filter((post) => post.slug !== featured?.slug).slice(0, 3);
+const latest = posts.slice(0, 3);
+const newest = latest[0];
 const backgroundImages = readdirSync(new URL('../../public/assets/img/Background/', import.meta.url))
   .filter((file) => /\.(?:avif|jpe?g|png|webp)$/i.test(file))
   .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
   .map((file) => `/assets/img/Background/${file}`);
-const fallbackHeroImage = backgroundImages.includes('/assets/img/Background/6.jpg')
-  ? '/assets/img/Background/6.jpg'
+const fallbackHeroImage = backgroundImages.includes('/assets/img/Background/6.webp')
+  ? '/assets/img/Background/6.webp'
   : backgroundImages[0];
 
 const browseItems = [
@@ -59,7 +59,7 @@ const browseItems = [
         <button class="hero-word-button" type="button" aria-label="Switch cover image" data-hero-title></button>
       </div>
       <div class="quiet-cover__subtitles" aria-label="Primary homepage links">
-        {featured && <a class="hand-subtitle" href={`/posts/${featured.slug}/`}>最近的一頁</a>}
+        {newest && <a class="hand-subtitle" href={`/posts/${newest.slug}/`}>最近的一頁</a>}
         <a class="hand-subtitle" href="/archive/">慢慢翻閱</a>
       </div>
     </div>
@@ -90,7 +90,7 @@ const browseItems = [
 
   <section class="quiet-section quiet-doorway wrap" aria-labelledby="browse-title">
     <figure class="quiet-doorway__media" aria-hidden="true" data-browse-media>
-      <img src="/assets/img/Background/3.jpg" alt="" loading="lazy" />
+      <img src="/assets/img/Background/3.webp" alt="" loading="lazy" />
     </figure>
     <header class="quiet-section__head quiet-section__head--center" data-browse-header>
       <div>

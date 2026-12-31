@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "migrate": "node scripts/migrate-source-blog.mjs",
+    "images": "node scripts/optimize-images.mjs",
     "test:css": "node --test scripts/css-safety.test.mjs",
     "test:site": "node --test scripts/site-output.test.mjs",
     "test": "npm run test:css && npm run build && npm run test:site",
@@ -17,6 +17,8 @@
     "typescript": "^5.8.3"
   },
   "devDependencies": {
-    "pagefind": "^1.5.2"
+    "pagefind": "^1.5.2",
+    "sharp": "^0.34.5",
+    "subset-font": "^2.10.0"
   }
 }

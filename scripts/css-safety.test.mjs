@@ -4,13 +4,15 @@ import test from 'node:test';
 
 const cssPath = new URL('../src/styles/global.css', import.meta.url);
 const expectedImportManifest = [
+  './partials/tokens.css',
   './partials/base.css',
-  './partials/quiet-reference.css',
-  './partials/editorial.css',
-  './partials/final-overrides.css',
-  './partials/motion.css',
-  './partials/tag-refinement.css',
-  './partials/micro-interactions.css'
+  './partials/header.css',
+  './partials/footer.css',
+  './partials/home.css',
+  './partials/lists.css',
+  './partials/pages.css',
+  './partials/article.css',
+  './partials/motion.css'
 ];
 
 async function readCssFile(fileUrl, seen = new Set()) {
@@ -103,7 +105,6 @@ test('quiet reference color tokens have a single source of truth', async () => {
     '--color-muted',
     '--color-green',
     '--color-blue',
-    '--color-yellow',
     '--color-pink',
     '--color-wood'
   ];
@@ -115,20 +116,29 @@ test('quiet reference color tokens have a single source of truth', async () => {
   }
 });
 
-test('media queries stay conservatively consolidated', async () => {
-  const css = await readCss();
-
-  assert.equal(mediaBlocks(css, '(max-width: 920px)').length, 4);
-  assert.equal(mediaBlocks(css, '(prefers-reduced-motion: reduce)').length, 5);
+test('each partial has at most one block per media query', async () => {
+  for (const partial of expectedImportManifest) {
+    const css = await readFile(new URL(partial, cssPath), 'utf8');
+    const queries = [...css.matchAll(/@media ([^{]+) \{/g)].map((match) => match[1]);
+    assert.equal(new Set(queries).size, queries.length, `${partial} repeats a media query`);
+  }
 });
 
-test('final responsive override keeps the mobile hero in one column', async () => {
-  const css = await readFile(new URL('../src/styles/partials/final-overrides.css', import.meta.url), 'utf8');
+test('long links wrap instead of widening the article on phones', async () => {
+  const css = await readCss();
+  assert.match(css, /\.prose \{[^}]*overflow-wrap: anywhere;/);
+  assert.ok(
+    mediaBlocks(css, '(max-width: 1100px)').some((block) => /\.article-editorial-layout\s*\{\s*grid-template-columns: minmax\(0, 1fr\);/.test(block))
+  );
+});
+
+test('responsive styles keep the mobile hero in one column', async () => {
+  const css = await readFile(new URL('../src/styles/partials/home.css', import.meta.url), 'utf8');
   const responsiveBlocks = mediaBlocks(css, '(max-width: 920px)');
 
   assert.ok(
     responsiveBlocks.some((block) => /\.quiet-cover\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s.test(block)),
-    'the last hero override must preserve the single-column mobile layout'
+    'the hero must keep the single-column mobile layout'
   );
 });
 
@@ -188,7 +198,12 @@ test('confirmed PR5 dead selectors stay removed', async () => {
     'latest-stack',
     'editorial-index-grid',
     'field-error-note',
-    'form-annotation'
+    'form-annotation',
+    'post-card',
+    'editorial-card',
+    'search-result',
+    'archive-year',
+    'article-cover'
   ];
 
   for (const selector of removedSelectors) {

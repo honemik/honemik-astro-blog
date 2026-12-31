@@ -18,6 +18,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Generated web fonts (built from fonts-src/)
+public/assets/fonts/generated/
+
 # Local generated artifacts
 .playwright-cli/
 output/

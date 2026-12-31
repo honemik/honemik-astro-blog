@@ -7,9 +7,10 @@ import { site as siteMeta } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
+  image?: { src: string; width: number; height: number };
   canonical?: string;
   type?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -17,12 +18,13 @@ const {
   description = siteMeta.description,
   image = siteMeta.defaultImage,
   canonical = Astro.url.pathname,
-  type = 'website'
+  type = 'website',
+  noindex = false
 } = Astro.props;
 
 const pageTitle = title === siteMeta.title ? siteMeta.title : `${title} | ${siteMeta.title}`;
 const canonicalUrl = new URL(canonical, siteMeta.url).toString();
-const imageUrl = image.startsWith('http') ? image : new URL(image, siteMeta.url).toString();
+const imageUrl = new URL(image.src, siteMeta.url).toString();
 ---
 
 <!doctype html>
@@ -33,17 +35,20 @@ const imageUrl = image.startsWith('http') ? image : new URL(image, siteMeta.url)
     <meta name="format-detection" content="telephone=no" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f6efdc" />
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:site_name" content={siteMeta.title} />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${siteMeta.title} RSS`} href="/rss.xml" />
-    <link href="/assets/fonts/zen-maru-gothic.css" rel="stylesheet" />
+    <link href="/assets/fonts/generated/fonts.css" rel="stylesheet" />
     <title>{pageTitle}</title>
   </head>
   <body>

@@ -4,8 +4,7 @@ description: 個人用
 author: honemik
 date: 2024-08-05T15:31:00.000Z
 tags:
-  - Blog
-  - Note
+  - 程式工具
 draft: false
 ShowToc: false
 ShowBreadCrumbs: false

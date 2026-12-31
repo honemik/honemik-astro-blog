@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, getAllPosts } from '../utils/posts';
+
+const latest = (await getAllPosts()).slice(0, 3);
+---
+
+<BaseLayout title="找不到這一頁" description="這個網址沒有對應的頁面。" noindex>
+  <section class="not-found wrap" aria-labelledby="not-found-title">
+    <p class="kicker">404</p>
+    <h1 id="not-found-title">這一頁不見了。</h1>
+    <p>網址可能打錯了，或是頁面已經搬家。</p>
+    <nav class="not-found__links" aria-label="Recovery links">
+      <a class="quiet-link" href="/">回首頁</a>
+      <a class="quiet-link" href="/archive/">翻閱所有文章</a>
+      <a class="quiet-link" href="/search/">搜尋</a>
+    </nav>
+  </section>
+
+  <section class="quiet-section wrap" aria-labelledby="not-found-latest">
+    <header class="quiet-section__head">
+      <h2 id="not-found-latest">最近的文章</h2>
+    </header>
+    <div class="quiet-note-list">
+      {latest.map((post) => (
+        <a class="quiet-note" href={`/posts/${post.slug}/`}>
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          <strong>{post.data.title}</strong>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

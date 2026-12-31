@@ -4,13 +4,15 @@ export const site = {
   description: "honemilk's blog",
   longDescription:
     'currently college student - creating game, making video on youtube, streaming on twitch, learning medicine',
-  url: 'https://honemik.github.io',
-  defaultImage: '/apple-touch-icon.png',
+  // The address is set once, as `site` in astro.config.mjs.
+  url: import.meta.env.SITE,
+  defaultImage: { src: '/og-image.png', width: 1200, height: 630 },
   nav: [
     { label: 'Home', href: '/' },
     { label: 'Posts', href: '/posts/' },
     { label: 'Archive', href: '/archive/' },
     { label: 'Tags', href: '/tags/' },
+    { label: 'Tarot', href: '/TAROT/' },
     { label: 'About', href: '/about/' },
     { label: 'Search', href: '/search/' }
   ],
@@ -24,6 +26,7 @@ export const site = {
     { label: 'RSS', href: '/rss.xml' }
   ],
   resources: [
+    { label: 'ARCANA', href: '/TAROT/', description: '選擇牌陣，或自由擺牌的塔羅牌桌。' },
     { label: 'TMSCN-wiki', href: '/TMSCN-wiki/TMSCN.html', description: 'A preserved static wiki page from the original site.' },
     { label: 'learnjpn', href: '/japanese/japanese-learning-summarize.html', description: 'Japanese learning notes copied from the source blog assets.' },
     { label: 'mednote', href: '/mednote/mednote.html', description: 'A local static medical note page from the previous site.' },

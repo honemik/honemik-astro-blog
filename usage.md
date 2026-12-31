@@ -17,8 +17,7 @@ title: "Your Post Title Here"
 description: "A short, beautiful caption that appears on the homepage cards."
 date: 2026-05-01
 tags:
-  - Life
-  - Photography
+  - 日常
 categories:
   - Journal
 ---
@@ -26,7 +25,7 @@ categories:
 *   **title:** The main headline of your post.
 *   **description:** This is important! It shows up as the handwritten micro-caption on the homepage and editorial cards.
 *   **date:** Used to sort your posts chronologically.
-*   **tags / categories:** Used to group your posts in the "Collections" section.
+*   **tags:** Used to group your posts. Current tags: 醫學、程式工具、遊戲開發、遊戲心得、日常、當兵.
 
 ### Adding Images
 1. **Where to put the image file:** Save your new images inside the **`public/img/`** folder (you can create subfolders like `public/img/2026/` to keep it organized).
@@ -35,6 +34,15 @@ categories:
 ```markdown
 ![A beautiful sunset over the city](/img/2026/sunset.jpg)
 ```
+
+3. **Compress before you commit:** Once the image is used in a post, run:
+
+```bash
+npm run images -- --dry-run   # preview
+npm run images                # convert to WebP, update the links in src/, delete the originals
+```
+
+Images that no post uses are skipped. Lazy loading and image sizes are added automatically at build time.
 
 ---
 
@@ -65,3 +73,9 @@ Then, open your browser and go to `http://localhost:4321/`.
 
 ### Updating the Homepage Thumbnails
 The homepage cover image is chosen dynamically from **`public/assets/img/Background/`**. If you want to change the pool of cover images, add or remove image files in that folder.
+
+### Fonts
+The full font files are in **`fonts-src/`** and are never published. Every `npm run dev` and `npm run build` creates small subsets with only the characters your posts use, in `public/assets/fonts/generated/` (git-ignored). If a new character looks different while `npm run dev` is running, restart it.
+
+### Site Address
+The address is set once, as `site` in **`astro.config.mjs`**. Canonical links, RSS, the sitemap and `robots.txt` all use it.

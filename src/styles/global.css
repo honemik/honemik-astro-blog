@@ -1,7 +1,9 @@
+@import './partials/tokens.css';
 @import './partials/base.css';
-@import './partials/quiet-reference.css';
-@import './partials/editorial.css';
-@import './partials/final-overrides.css';
+@import './partials/header.css';
+@import './partials/footer.css';
+@import './partials/home.css';
+@import './partials/lists.css';
+@import './partials/pages.css';
+@import './partials/article.css';
 @import './partials/motion.css';
-@import './partials/tag-refinement.css';
-@import './partials/micro-interactions.css';
