@@ -41,3 +41,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# local odt
+
+note_odt/

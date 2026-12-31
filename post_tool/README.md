@@ -4,6 +4,18 @@
 
 It reads ODT text and metadata, writes posts under `src/content/posts/`, stores post images under `public/img/post/`, can convert extracted images to WebP, and includes safe post/image management commands.
 
+## Quick Use
+
+1. Put the `.odt` files in `note_odt/`.
+2. Double-click `odt2post.exe`, or run it without arguments.
+
+Every note that was not converted before becomes a post in `src/content/posts/`. The window stays open until you press Enter. Nothing is committed or pushed.
+
+- Converted notes are remembered in `note_odt/.odt2post.json`. Notes converted with `import` are remembered too.
+- An existing post is never overwritten. If you edit a note after converting it, the tool skips it and says so. To replace the post, run `odt2post import` on that file with the same title and date.
+- Title, date and description are detected as described under Import. Tags stay empty unless the note starts with a metadata block (see ODT Metadata Block).
+- To convert a note again from the start, remove its entry from `note_odt/.odt2post.json`.
+
 ## Build
 
 ```bash
@@ -14,6 +26,8 @@ go build -buildvcs=false -o odt2post.exe .
 ## Commands
 
 ```text
+odt2post                      # convert every new note in note_odt/
+odt2post auto [-root <path>]  # same as above
 odt2post import <file.odt> [flags]
 odt2post inspect <file.odt> [flags]
 odt2post list [flags]

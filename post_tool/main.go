@@ -18,19 +18,27 @@ type commonOptions struct {
 }
 
 func main() {
-	if err := run(os.Args[1:]); err != nil {
+	err := run(os.Args[1:])
+	if err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
+	}
+	if len(os.Args) == 1 && openedByDoubleClick() {
+		fmt.Print("\n按 Enter 關閉視窗。")
+		fmt.Scanln()
+	}
+	if err != nil {
 		os.Exit(1)
 	}
 }
 
 func run(args []string) error {
 	if len(args) == 0 {
-		printHelp()
-		return nil
+		return runAuto(nil)
 	}
 
 	switch args[0] {
+	case "auto":
+		return runAuto(args[1:])
 	case "help", "-h", "--help":
 		if len(args) > 1 {
 			printCommandHelp(args[1])
@@ -75,6 +83,8 @@ Common flows:
   odt2post show "post title" -images
 
 Usage:
+  odt2post                      Convert every new note in note_odt/
+  odt2post auto [-root <path>]  Same as above
   odt2post import <file.odt> [flags]
   odt2post inspect <file.odt> [flags]
   odt2post list [flags]

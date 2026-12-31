@@ -50,13 +50,29 @@ type ODTBlockMetaJSON struct {
 	Cover       string   `json:"cover,omitempty"`
 }
 
-func runImport(args []string, legacy bool) error {
-	opts := importOptions{
+func defaultImportOptions() importOptions {
+	return importOptions{
 		Author:       "honemik",
 		ImageFormat:  "webp",
 		ImageQuality: 82,
 		MaxWidth:     1600,
 	}
+}
+
+// writeImport converts the note and writes the post.
+func writeImport(opts importOptions, seen map[string]bool) (importPreview, error) {
+	result, markdown, err := prepareImport(opts, seen)
+	if err != nil {
+		return importPreview{}, err
+	}
+	if err := os.MkdirAll(postsDir(opts.Root), 0755); err != nil {
+		return importPreview{}, err
+	}
+	return result, os.WriteFile(result.Output, []byte(markdown), 0644)
+}
+
+func runImport(args []string, legacy bool) error {
+	opts := defaultImportOptions()
 	fs := flag.NewFlagSet("import", flag.ExitOnError)
 	addImportFlags(fs, &opts)
 	seen, err := parseFlagSet(fs, args)
@@ -79,11 +95,11 @@ func runImport(args []string, legacy bool) error {
 	}
 	opts.Root = root
 
-	result, markdown, err := prepareImport(opts, seen)
-	if err != nil {
-		return err
-	}
 	if opts.DryRun {
+		result, _, err := prepareImport(opts, seen)
+		if err != nil {
+			return err
+		}
 		if opts.JSON {
 			return writeJSON(result)
 		}
@@ -91,11 +107,12 @@ func runImport(args []string, legacy bool) error {
 		return nil
 	}
 
-	if err := os.MkdirAll(postsDir(root), 0755); err != nil {
+	result, err := writeImport(opts, seen)
+	if err != nil {
 		return err
 	}
-	if err := os.WriteFile(result.Output, []byte(markdown), 0644); err != nil {
-		return err
+	if err := recordImport(root, opts.File, result.Output); err != nil {
+		result.Warnings = append(result.Warnings, "could not update the import record: "+err.Error())
 	}
 	if opts.JSON {
 		return writeJSON(result)
@@ -124,13 +141,8 @@ func runImport(args []string, legacy bool) error {
 }
 
 func runInspect(args []string) error {
-	opts := importOptions{
-		Author:       "honemik",
-		ImageFormat:  "webp",
-		ImageQuality: 82,
-		MaxWidth:     1600,
-		DryRun:       true,
-	}
+	opts := defaultImportOptions()
+	opts.DryRun = true
 	fs := flag.NewFlagSet("inspect", flag.ExitOnError)
 	addImportFlags(fs, &opts)
 	seen, err := parseFlagSet(fs, args)
