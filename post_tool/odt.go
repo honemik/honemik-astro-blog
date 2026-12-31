@@ -24,11 +24,38 @@ type ODTText struct {
 	Nodes []ODTNode `xml:",any"`
 }
 
+// ODTNode is an element, or a run of text when XMLName is empty.
 type ODTNode struct {
 	XMLName  xml.Name
-	Attrs    []xml.Attr `xml:",any,attr"`
-	Children []ODTNode  `xml:",any"`
-	CharData string     `xml:",chardata"`
+	Attrs    []xml.Attr
+	Children []ODTNode
+	CharData string
+}
+
+// UnmarshalXML keeps text and child elements in document order. The default
+// decoder joins all the text of an element, which moves words around when a
+// paragraph mixes plain and styled text.
+func (n *ODTNode) UnmarshalXML(d *xml.Decoder, start xml.StartElement) error {
+	n.XMLName = start.Name
+	n.Attrs = start.Attr
+	for {
+		token, err := d.Token()
+		if err != nil {
+			return err
+		}
+		switch t := token.(type) {
+		case xml.StartElement:
+			var child ODTNode
+			if err := child.UnmarshalXML(d, t); err != nil {
+				return err
+			}
+			n.Children = append(n.Children, child)
+		case xml.CharData:
+			n.Children = append(n.Children, ODTNode{CharData: string(t)})
+		case xml.EndElement:
+			return nil
+		}
+	}
 }
 
 type ODTFile struct {
