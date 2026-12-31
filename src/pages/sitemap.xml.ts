@@ -5,7 +5,7 @@ import { getAllPosts, getCategories, getTags, termSlug } from '../utils/posts';
 export async function GET() {
   const posts = await getAllPosts();
   const pages: Array<{ path: string; lastmod?: Date }> = [
-    ...['/', '/posts/', '/archive/', '/tags/', '/categories/', '/about/', '/search/'].map((path) => ({ path })),
+    ...['/', '/posts/', '/archive/', '/tags/', '/categories/', '/about/', '/search/', '/VGHTPE/'].map((path) => ({ path })),
     ...site.resources.filter((item) => item.href.startsWith('/')).map((item) => ({ path: item.href })),
     ...getTags(posts).map(([tag]) => ({ path: `/tags/${termSlug(tag)}/` })),
     ...getCategories(posts).map(([category]) => ({ path: `/categories/${termSlug(category)}/` })),

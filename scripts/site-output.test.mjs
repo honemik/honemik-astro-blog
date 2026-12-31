@@ -117,8 +117,25 @@ test('share image and 404 page are published', async () => {
   assert.match(notFound, /name="robots" content="noindex"/);
 });
 
-test('the tarot page is linked from the site', async () => {
+test('the tarot page is linked from the resources, not the top menu', async () => {
   const home = await readOutput('index.html');
-  assert.match(home, /<a href="\/TAROT\/" class="nav-link"/);
+  const about = await readOutput('about/index.html');
+
+  assert.doesNotMatch(home, /<a href="\/TAROT\/" class="nav-link"/);
+  assert.match(about, /href="\/TAROT\/"/);
   await access(new URL('TAROT/index.html', dist));
+});
+
+test('the VGHTPE page offers the bookmark file and the Drive folder', async () => {
+  const home = await readOutput('index.html');
+  const page = await readOutput('VGHTPE/index.html');
+  const [, href, name] = page.match(/href="(\/VGHTPE\/[^"]+\.html)" download="([^"]+)"/);
+
+  assert.match(home, /<a href="\/VGHTPE\/" class="nav-link"/);
+  assert.equal(decodeURIComponent(href), `/VGHTPE/${name}`);
+  assert.deepEqual(
+    await readFile(new URL(href.slice(1), dist)),
+    await readFile(new URL(`../public/VGHTPE/${encodeURIComponent(name)}`, import.meta.url))
+  );
+  assert.match(page, /href="https:\/\/drive\.google\.com\/drive\/folders\/1IbfO-SzDpjvRt8WZ8EYLyAOiudPMuw9e\?usp=sharing" target="_blank" rel="noopener"/);
 });

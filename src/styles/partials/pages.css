@@ -1,4 +1,4 @@
-/* About, tags, search and 404 pages. */
+/* About, tags, search, VGHTPE and 404 pages. */
 
 .empty-state {
   padding: 24px;
@@ -334,6 +334,103 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px 28px;
+}
+
+.resource-hero {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+  padding: clamp(60px, 10vw, 120px) 0 clamp(48px, 7vw, 84px);
+  border-bottom: 1px solid var(--quiet-line);
+}
+
+.resource-hero h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.2rem, 7vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.resource-hero > p:not(.kicker),
+.resource-tools dd,
+.resource-note {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.resource-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 760px;
+  margin-top: 12px;
+}
+
+.resource-action {
+  display: grid;
+  gap: 6px;
+  padding: 20px 22px;
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  transition: color var(--quiet-motion), background var(--quiet-motion), border-color var(--quiet-motion);
+}
+
+.resource-action strong {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.resource-action small {
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.resource-action:hover {
+  border-color: var(--color-wood);
+  color: var(--color-wood);
+}
+
+.resource-action--primary {
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+
+.resource-action--primary:hover {
+  color: var(--color-paper);
+  background: var(--color-wood);
+}
+
+.resource-tools {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--quiet-line);
+}
+
+.resource-tools div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 6px 28px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--quiet-line);
+}
+
+.resource-tools dt {
+  font-size: 1.08rem;
+  font-weight: 500;
+}
+
+.resource-steps {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 0 28px;
+  padding-left: 1.6em;
+}
+
+.resource-note {
+  max-width: 760px;
 }
 
 .post-topic-index {

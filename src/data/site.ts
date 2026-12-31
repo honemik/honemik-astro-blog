@@ -12,7 +12,7 @@ export const site = {
     { label: 'Posts', href: '/posts/' },
     { label: 'Archive', href: '/archive/' },
     { label: 'Tags', href: '/tags/' },
-    { label: 'Tarot', href: '/TAROT/' },
+    { label: 'VGHTPE', href: '/VGHTPE/' },
     { label: 'About', href: '/about/' },
     { label: 'Search', href: '/search/' }
   ],

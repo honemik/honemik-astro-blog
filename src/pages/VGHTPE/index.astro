@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const bookmarkFile = '北榮開單工具_書籤匯入.html';
+const driveFolder = 'https://drive.google.com/drive/folders/1IbfO-SzDpjvRt8WZ8EYLyAOiudPMuw9e?usp=sharing';
+const tools = [
+  { name: '開藥文字匯入', description: '貼上用藥文字，解析後逐筆加入開藥頁面的暫存清單。解析要用你自己的 LLM API，或手動複製貼上。' },
+  { name: '藥物組套匯入匯出', description: '把藥物組套存成檔案，或從檔案匯入自己的個人組套。' },
+  { name: '檢驗組套匯入匯出', description: '匯出、匯入或刪除檢查驗醫囑的個人組套，更新和刪除前會先下載備份。' }
+];
+---
+
+<BaseLayout title="VGHTPE" description="北榮開單工具的書籤檔下載，以及雲端硬碟資料夾連結。">
+  <section class="resource-hero wrap" aria-labelledby="vghtpe-title">
+    <p class="kicker">VGHTPE</p>
+    <h1 id="vghtpe-title">北榮開單工具</h1>
+    <p>下載書籤檔並匯入瀏覽器，或打開雲端硬碟資料夾。</p>
+    <div class="resource-actions">
+      <a class="resource-action resource-action--primary" href={`/VGHTPE/${encodeURIComponent(bookmarkFile)}`} download={bookmarkFile}>
+        <strong>下載書籤檔</strong>
+        <small>{bookmarkFile}</small>
+      </a>
+      <a class="resource-action" href={driveFolder} target="_blank" rel="noopener">
+        <strong>開啟雲端硬碟</strong>
+        <small>Google Drive，在新分頁開啟</small>
+      </a>
+    </div>
+  </section>
+
+  <section class="quiet-section wrap" aria-labelledby="vghtpe-tools">
+    <header class="quiet-section__head">
+      <h2 id="vghtpe-tools">書籤檔裡有什麼</h2>
+    </header>
+    <dl class="resource-tools">
+      {tools.map((tool) => (
+        <div>
+          <dt>{tool.name}</dt>
+          <dd>{tool.description}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="quiet-section wrap" aria-labelledby="vghtpe-steps">
+    <header class="quiet-section__head">
+      <h2 id="vghtpe-steps">怎麼使用</h2>
+    </header>
+    <ol class="resource-steps">
+      <li>下載上面的書籤檔，不需要打開它。</li>
+      <li>在 Chrome 或 Edge 開啟書籤管理員（<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd>），從右上角的選單選擇匯入書籤，再選這個檔案。</li>
+      <li>匯入後會出現「北榮開單工具」資料夾，可以把它拖到書籤列。</li>
+      <li>先登入並打開對應的開藥或組套頁面，再點書籤，工具會出現在畫面右下角。</li>
+    </ol>
+    <p class="resource-note">使用開藥文字匯入時，請先刪除姓名、病歷號等可辨識病人的資料。工具加入的內容，送出前請再核對一次。</p>
+  </section>
+</BaseLayout>
